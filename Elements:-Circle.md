@@ -6,8 +6,8 @@ The `Circle` element is a bit of a misnomer, as what it actually produces is a r
 
 The following `Element` properties are used:
 * `cx` and `cy` which define where the centre of the `Circle` should appear in pixels
-* `width` and `height` which define the radius of the circle. Please note that you should only use `width` alone to define a radius specifically; if you specify both it will be taken as a Cartesian conversion, essentially creating a circle that completely encompasses a box of those dimensions.
-* `angle` which defines the angle at which the `Circle` should appear in radians. This won't have much of an effect if the `arc` is set to PI*2 (360 degrees), but where the `arc` is less this will be where the 'mouth of the pacman will finish' (where the leading edge of the arc will be); note that zero here is at the three-o'clock position.
+* `width` and `height` which define the radius of the circle. Please note that you should only use `width` alone to define a radius specifically; if you specify both it will be taken as a Cartesian conversion, essentially creating a circle that completely encompasses a box of twice those dimensions.
+* `angle` which defines the angle at which the `Circle` should appear in radians. This won't have much of an effect if the `arc` is set to PI*2 (360 degrees), but where the `arc` is less this will be where the 'mouth of the pacman will finish' (where the leading edge of the arc will be).
 * `arc` which defines the arc over which the `Circle` will be drawn in radians
 * `xscale` and `yscale` which define the scaling for the `Circle` as a ratio (eg 0.5 is half the size and 2.0 is twice the size). This can be used to create ellipses.
 * `thickness` which defines how thick (in pixels) the `Circle` should be; this is used when drawing an inside edge such as when `drawmode` is set to `torus`.
@@ -33,3 +33,16 @@ The `Circle` uses the attribute `drawmode`, which can be any of the following st
 * `crisscross` which draws lines connecting every point in a `torus` including the radials
 
 All of these properties can be listed for an element in **pivedit** by using the `examine` command. 
+
+## Examples
+
+    add Circle { width = 590 arc = deg 270 angle = deg -45 thickness = 50 sections = 36 attr drawmode torus }
+    add Circle { 
+        set cy -345 
+        set width 590 
+        set angle deg 45 
+        set arc deg 90 
+        set thickness 50 
+        set sections 36 
+        attr drawmode hourglass 
+    } 
