@@ -33,16 +33,3 @@ The `Circle` uses the attribute `drawmode`, which can be any of the following st
 * `crisscross` which draws lines connecting every point in a `torus` including the radials
 
 All of these properties can be listed for an element in **pivedit** by using the `examine` command. 
-
-## Examples
-
-    add Circle { width = 590 arc = deg 270 angle = deg -45 thickness = 50 sections = 36 attr drawmode torus }
-    add Circle { 
-        set cy -345 
-        set width 590 
-        set angle deg 45 
-        set arc deg 90 
-        set thickness 50 
-        set sections 36 
-        attr drawmode hourglass 
-    } 
