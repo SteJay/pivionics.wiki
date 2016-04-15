@@ -25,6 +25,7 @@ The `Circle` uses the attribute `drawmode`, which can be any of the following st
 * `outline` which draws a thin (one pixel) line around the circumference of the `Circle`.
 * `filled` which draws a series of connected, filled triangles making a solid surface
 * `torus` which draws a torus (ring) of the specified `thickness`
+* `radius` which draws a line along the radius of each subsection with a length of `thickness` from the circumference
 * `triangle` which is the same as torus, but misses out the last inner point in each `subsection` to draw a triangle
 * `triangle2` which is the same as `triangle` but with the other inner point missing
 * `outlinetriangle` which is the same as `triangle` but draws an outline of each triangle instead of filled
