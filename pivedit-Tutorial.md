@@ -261,7 +261,7 @@ We can improve the frame rate a lot simply by using less sections in our circles
     
     (Default Window)/(MyCircle)/> 
 
-Better, but still a much lower framerate than we'd like. The green circle is being drawn over by the new solid white one - perhaps if we change it to a torus and decrease the thickness so there's less to draw?
+Better, and you can't really notice the change all that much visually, but still a much lower framerate than we'd like. The green circle is being drawn over by the new solid white one - perhaps if we change it to a torus and decrease the thickness so there's less to draw?
 
     (Default Window)/(MyCircle)/> cd s 1
     Current element changed to s:1
@@ -274,7 +274,7 @@ Better, but still a much lower framerate than we'd like. The green circle is bei
     
     (Default Window)/Circle/> 
 
-Better still, but not ideal considering we're only drawing 88 triangles and 36 lines! I'm sure I will improve performance as I develop and improve Pivionics in general, but it's worth keeping these performance limitations in mind - drawing lines is unilaterally faster than drawing filled polygons, which is also worth considering:
+Better still, but not ideal considering we're only drawing 88 triangles and 36 lines! I'm sure I will improve performance as I develop and improve Pivionics in general, but it's worth keeping these performance limitations in mind as even if and when I do improve drawing performance these limitation will still apply if only at a less drastic rate. Drawing lines is unilaterally faster than drawing filled polygons, which is also worth considering:
 
     (Default Window)/Circle/> cd s 3
     Current element changed to s:3
