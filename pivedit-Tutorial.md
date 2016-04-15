@@ -336,3 +336,98 @@ So what will the radius of our circle be, 150 or 100? Actually it's neither! In 
     
 As you can see, the Circle is set such as it encircles a box of the specified dimensions; the diameter of the `Circle` is therefore equal to the _diagonal_ of this box.
 
+## Saving your work
+
+When you come to save, you need to make sure that the _current element_ is the `Window` (the top level); if your prompt contains `(Default Window)` you should type `exit` until it doesn't (as I alluded to earlier when `(Default Window)` appeared even though we were editing the `Window`). In this case we're only 'one level in' so one `exit` will suffice:
+
+    (Default Window)/Box/> exit
+    Exited to parent element.
+    
+    /> 
+
+Now we use the `save` command, to which we **must** provide a filename:
+
+    /> save piv/tutorial1.piv
+    /> 
+
+## Encapsulation and decapsulation of elements in containers
+
+So far we've dealt with all our elements individually, such as setting `cx` to 200 for the elements we've created. Sometimes, however, it's usefuyl to treat many elements as a single thing. This is what `Container`, `Rotation` and `Rescale` element types are for. We could create a new `Container` in which to add elements for example; we would simple use `cd` to switch to the container and then `add` to add our elements to it.
+
+In this case, however, we already have our elements and we want to `encapsulate` them within a container, for which we use the `encap` (or `encapsulate` if you really like typing) command. This takes everything within the current element and puts them in a new element, and is exactly like using the `add` command in that we need to specify what type of element to use:
+
+    /> encap Container
+    /> children
+    Children of current element in "tuid:Type(Name)" format:
+    0:Container()
+    
+    /> cd c 0
+    Current element changed to c:0
+    
+    (Default Window)/Container/> children
+    Children of current element in "tuid:Type(Name)" format:
+    0:Box(MyBox)
+    1:Circle()
+    2:Circle()
+    3:Circle(MyCircle)
+    4:Box()
+
+While we're editing the container, lets change the angle to 15 degrees (note the `deg` keyword before the value; the angle is stored and displayed in radians):
+
+(Default Window)/Container/> set angle deg 15
+(Default Window)/Container/> 
+
+This may not have quite been what you expected; everything did change to an angle of 15 degrees, but only relative to their own individual centres and not the centre of the `Container` itself. This is quite intentional because sometimes this is what you want to happen. If you did want the whole contents to rotate around the container's centre, you will want to use a `Rotation` element instead. The opposite of the `encap` command is the `decap` command; the following will return us to a state where everything is at `Window` level again:
+
+    (Default Window)/Container/> decap
+    (Default Window)/Container/> delete
+    (Default Window)/> children
+    Children of current element in "tuid:Type(Name)" format:
+    0:Box(MyBox)
+    1:Circle()
+    2:Circle()
+    3:Circle(MyCircle)
+    4:Box()
+    
+    (Default Window)/> 
+
+Now we'll try doing the same thing again but using a `Rotation`:
+
+    (Default Window)/> encap Rotation
+    (Default Window)/> cd c 0
+    Current element changed to c:0
+    
+    (Default Window)/Rotation/> set angle deg 15
+    (Default Window)/Rotation/> 
+
+Oh! Exactly the same thing has happened... Again, this is intentional. The `Rotation` in this case is passing on its own angle to each of its children - we'll set the angle back to zero and then encapsulate our `Rotation` inside a `Container`:
+
+    (Default Window)/Rotation/> exit
+    Exited to parent element.
+    
+    /> encap Container
+    /> cd c 0
+    Current element changed to c:0
+    
+    (Default Window)/Container/> set angle deg 15
+    (Default Window)/Container/> 
+
+Notice how the `Rotation` takes its parent's angle and translates all its children accordingly, as opposed to simply passing on its own angle. This is how you use Rotations; as an intermediary container speficying that rotation should be done for all of its children relative to the centre of the `Rotation` rather than each element individually.
+
+I won't show an example, but similarly `Rescale` will reposition all of its children according to its parent's scale in the same way, whereas a Container or Rotation will simply rescale each child without repositioning them.
+
+## Deleting more than one element at once
+
+If you use the `delete` command, it also deletes any children of the current element (and you therefore should **use the delete command with caution**). Lets delete our `Container` which will now delete everything:
+
+    (Default Window)/Container/> delete
+    Deleting 0x23b5d00
+    Deleting 0x23ba5c0
+    Deleting 0x23ae7d0
+    Deleting 0x2419ad0
+    Deleting 0x23fa6e0
+    Deleting 0x24d5370
+    (Default Window)/> 
+
+Note that the number after `Deleting 0x` is the address of the element in memory just before it is deleted, and is included only for debugging purposes (and will be removed at some point). In this case it does go to show how the Container, Rotation, three Circles and a Box are deleted, hence six addresses are listed. Yes, the addresses will be different on your system, and in fact will probably be different if I ran through this again.
+
