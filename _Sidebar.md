@@ -6,6 +6,7 @@
     * [[Circle|Elements:-Circle]]
     * [[Element|Elements:-Element]]
     * [[Irregular|Elements:-Irregular]]
+    * [[Spiral|Elements:-Spiral]]
 * Nitty-gritty:
     * [[How it works|How-It-Works]]
     * [[Pivionics Window|The-Window]]
