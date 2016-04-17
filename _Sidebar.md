@@ -1,6 +1,26 @@
 [[Home|Home]]
 * Starting Points
     * [[Tutorial 1: Pivedit|Tutorial-#1:-pivedit]]
+* pivedit Command Reference:
+    * [[add|Commands:-add]]
+    * [[children|Commands:-children]]
+    * [[copy|Commands:-copy]]
+    * [[decapsulate|Commands:-decapsulate]]
+    * [[delete|Commands:-delete]]
+    * [[encapsulate|Commands:-encapsulate]]
+    * [[enter|Commands:-enter]]
+    * [[examine|Commands:-examine]]
+    * [[exit|Commands:-exit]]
+    * [[find|Commands:-find]]
+    * [[load|Commands:-load]]
+    * [[move|Commands:-move]]
+    * [[name|Commands:-name]]
+    * [[parents|Commands:-parents]]
+    * [[save|Commands:-save]]
+    * [[set|Commands:-set]]
+    * [[siblings|Commands:-siblings]]
+    * [[text|Commands:-text]]
+    * [[quit|Commands:-quit]]
 * Element Reference:
     * Display Elements:
         * [[Box|Elements:-Box]]
