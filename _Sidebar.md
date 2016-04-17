@@ -1,6 +1,7 @@
 [[Home|Home]]
 * Starting Points
     * [[Building Pivionics|Building Pivionics]]
+    * [[About Elements|About-Elements]]
     * [[Tutorial 1: Pivedit|Tutorial-#1:-pivedit]]
 * pivedit Command Reference:
     * [[add|Commands:-add]]
