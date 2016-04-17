@@ -9,7 +9,7 @@ This command produces a list of children with their index number, type and name.
 ## Example:
 For this example I have loaded the example altimeter, _piv/altimeter.piv_, and have entered the `Rescale` element that contains everything and listed it, I then use [[find|Commands:-find]] to enter the `Container` named `Marks` and list that.
 
-    (Default Window)/(Altimeter)/Rescale/> child
+    (Default Window)/(Altimeter)/Rescale/> children
     Children of current element in "tuid:Type(Name)" format:
     0:Box(altback)
     1:Container(Marks)
