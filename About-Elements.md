@@ -1,4 +1,4 @@
-# `Window`-contained `Element` Structure
+# What are `Element`s?
 
 An `Element`, simply put, is a block of "something" that will appear on the screen. There are many types of element, and they are expandable so more and more types of element can be created. 
 
