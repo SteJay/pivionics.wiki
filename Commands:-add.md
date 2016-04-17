@@ -11,7 +11,7 @@ You can add settings to an add command by encasing them in curly brackets/braces
 
 When using curly brackets, ensure you leave a space before and after each one.
 
-## Examples
+## Example:
 
     /> add Circle { width = 100 }
     /> new Box { name MyBox height = 200 width = 200 cx = 100 cy = 100 }
