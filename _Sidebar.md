@@ -14,6 +14,7 @@
     * [[examine|Commands:-examine]]
     * [[exit|Commands:-exit]]
     * [[find|Commands:-find]]
+    * [[fps|Commands:-fps]]
     * [[load|Commands:-load]]
     * [[move|Commands:-move]]
     * [[name|Commands:-name]]
