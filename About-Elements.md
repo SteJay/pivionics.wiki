@@ -11,7 +11,7 @@ Each element can contain any number of any other type of element in addition to 
 Some containers, such as the [[Rotation|Element:-Rotation]] and the [[Rescale|Element:-Rescale]] have additional functions which alter the way it's child elements are arranged.
 
 ## Inheritance of Transformations
-When you rotate, scale or translate an element, its descendants (children, children of children, etc) inherit the transformation too - this way moving a container x pixels to the left automatically moves all its constituent elements x pixels to the left too, without the need to adjust all of them individually.
+When you transform (rotate, scale or translate an element), its descendants (children, children of children, etc) inherit the transformation too - this way moving a container x pixels to the left automatically moves all its constituent elements x pixels to the left too, without the need to adjust all of them individually.
 
 Inheritance can be turned on and off individually for `scale`, `angle` and `position` on a per-element basis; most elements default to inheriting all three (it may not be sensible for some elements to do this, in which case they may default to no inheritance on one or more of the transformation types)
 
